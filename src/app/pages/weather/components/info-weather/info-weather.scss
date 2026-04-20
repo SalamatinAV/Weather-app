@@ -1,0 +1,16 @@
+.current-info {
+  display: flex;
+  border-bottom: 1px solid rgb(1, 66, 61);
+}
+.inform {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 8px 0 8px;
+}
+
+.wind-degree {
+  font-size: 0.7rem;
+  display: inline-block;
+}

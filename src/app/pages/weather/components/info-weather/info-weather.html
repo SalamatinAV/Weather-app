@@ -1,0 +1,76 @@
+<div class="card">
+  <p class="text-center mb-4 uppercase text-slate-400 text-xs">Текущие условия</p>
+
+  <div class="flex flex-col gap-2">
+    <div class="current-info">
+      <div class="inform"><span>Ветер</span></div>
+      <div class="inform">
+        <span> {{ utils.wind_ms(weatherApi.weatherData()?.current?.wind_kph) }} м/с </span>
+        <span>{{ utils.translateWindDir(weatherApi.weatherData()?.current?.wind_dir) }} </span>
+      </div>
+    </div>
+
+    <div class="current-info">
+      <div class="inform"><span>Влажность</span></div>
+      <div class="inform">
+        <span>{{ weatherApi.weatherData()?.current?.humidity }} %</span>
+      </div>
+    </div>
+
+    <div class="current-info">
+      <div class="inform"><span>Вероятность осадков</span></div>
+      <div class="inform">
+        <span>
+          {{ utils.precipChance(weatherApi.weatherData()?.forecast?.forecastday?.[0]?.day) }}
+          %</span
+        >
+      </div>
+    </div>
+
+    <div class="current-info">
+      <div class="inform"><span>Осадки</span></div>
+      <div class="inform">
+        <span> {{ weatherApi.weatherData()?.current?.precip_mm }} мм </span>
+      </div>
+    </div>
+
+    <div class="current-info">
+      <div class="inform"><span>Облачность</span></div>
+      <div class="inform">
+        <span>{{ weatherApi.weatherData()?.current?.cloud }} %</span>
+      </div>
+    </div>
+
+    <div class="current-info">
+      <div class="inform"><span>Давление</span></div>
+      <div class="inform">
+        <span>{{ pressure_mmHg(weatherApi.weatherData()?.current?.pressure_mb) }} мм.рт.ст</span>
+      </div>
+    </div>
+
+    <div class="current-info">
+      <div class="inform"><span>Точка росы</span></div>
+      <div class="inform">
+        <span>{{ weatherApi.weatherData()?.current?.dewpoint_c }} °C</span>
+      </div>
+    </div>
+
+    @if (indexUV(weatherApi.weatherData()?.current?.uv); as uv) {
+      <div class="current-info">
+        <div class="inform"><span>Индекс УФ</span></div>
+        <div class="inform" [style.color]="uv.color">
+          <span>{{ uv.text }}</span>
+        </div>
+      </div>
+    }
+
+    @if (airQuality(weatherApi.weatherData()?.current?.air_quality?.['us-epa-index']); as aqi) {
+      <div class="current-info">
+        <div class="inform"><span>Качество воздуха</span></div>
+        <div class="inform" [style.color]="aqi.color">
+          <span>{{ aqi.text }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>

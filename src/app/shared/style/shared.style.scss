@@ -1,0 +1,57 @@
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  @include flex-col();
+  height: 100%;
+  gap: 1rem;
+}
+
+.main {
+  @include flex-col();
+  flex: 1;
+  overflow: auto;
+  gap: 2rem;
+  padding-bottom: 6rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 35rem;
+  margin: 0 auto;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.438);
+  border-radius: 5px;
+}
+
+.info {
+  @include flex-col();
+  padding: 4px;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #01423d;
+  border-radius: 5px;
+  min-width: 5rem;
+  width: 100%;
+}
+
+.icon {
+  font-size: 1.5rem !important;
+  color: rgb(255, 255, 255);
+  transition: color 0.2s;
+  padding: 5px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .icon:hover {
+    color: #05daff;
+  }
+}
+
+.icon:active {
+  color: #05daff;
+  opacity: 0.7;
+}

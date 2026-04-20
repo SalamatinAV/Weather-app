@@ -1,0 +1,21 @@
+<div class="content">
+  <p-toast position="bottom-center" [breakpoints]="{ '920px': { width: '90%' } }" />
+  <div class="w-[100%] max-w-[35rem] m-auto">
+    <div class="mb-4">
+      <i class="pi pi-arrow-left cursor-pointer icon" routerLink="/locality"></i>
+    </div>
+    <app-input-group
+      (search)="searchService.search.set($event)"
+      (clear)="searchService.search.set($event)"
+      [loading]="searchService.searchCity.isLoading()"
+    />
+  </div>
+
+  <div class="main">
+    @for (item of searchService.searchCity.value(); track item.place_id) {
+      <div class="card" (click)="addNewCity(item, $event)">
+        <p>{{ item.display_name }}</p>
+      </div>
+    }
+  </div>
+</div>

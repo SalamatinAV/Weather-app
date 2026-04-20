@@ -1,0 +1,18 @@
+<div class="card">
+  <p class="text-center mb-4 uppercase text-slate-400 text-xs">Прогноз на 24 часа</p>
+
+  <div #Scroll class="flex gap-3 justify-around overflow-x-auto p-2 scroll-smooth">
+    @for (item of weatherOn24Hours(); track item.time) {
+      <div class="info min-w-24">
+        <span>{{ utils.date(item.time) | date: 'HH:mm' }} </span>
+        <span><img class="w-10" [src]="item.condition.icon" alt="" /> </span>
+        <span class="text-yellow-500">{{ item.temp_c }}°</span>
+        <div class="flex gap-1 text-[0.9rem]">
+          <span>{{ utils.wind_ms(item.wind_kph) }}м/c</span>
+          <span>{{ utils.translateWindDir(item.wind_dir) }} </span>
+        </div>
+        <span>{{ item.precip_mm }} мм</span>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<form class="max-w-[30rem] m-auto" (submit)="onSearch($event)">
+  <p-inputgroup>
+    <p-inputgroup-addon>
+      <p-button type="button" icon="pi pi-times" (click)="onClear()" />
+    </p-inputgroup-addon>
+    <input
+      #searchInput
+      [value]="input()"
+      (input)="input.set($event.target.value)"
+      pInputText
+      placeholder="Поиск города"
+    />
+    <p-inputgroup-addon>
+      <p-button type="submit" icon="pi pi-search" [loading]="loading()" />
+    </p-inputgroup-addon>
+  </p-inputgroup>
+</form>

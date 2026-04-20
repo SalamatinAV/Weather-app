@@ -1,0 +1,13 @@
+.add-city {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.5rem;
+  background-color: #00000061;
+  border-radius: 8px;
+
+  transition: background-color linear 0.5s;
+}
+.add-city:hover {
+  background-color: #492b00;
+}

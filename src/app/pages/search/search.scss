@@ -1,0 +1,11 @@
+p {
+  padding: 30px;
+  pointer-events: none;
+}
+.card {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  text-align: center;
+  cursor: pointer;
+}

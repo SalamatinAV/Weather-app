@@ -1,0 +1,26 @@
+<div class="card">
+  <p class="text-2xl text-green-400 font-medium">{{ location()?.name }}</p>
+
+  <div class="flex items-center justify-between gap-2 mt-2">
+    <div class="flex items-center gap-3">
+      <div class="flex flex-col items-center">
+        <span class="text-yellow-300 text-3xl font-bold">{{ current()?.temp_c }}°С</span>
+        <span class="text-slate-400">{{ current()?.feelslike_c }}°</span>
+      </div>
+      <div class="flex flex-col text-xs leading-none">
+        <p class="text-orange-600 flex items-center">
+          <i class="pi pi-arrow-up mr-1" style="font-size: 0.6rem"></i>{{ max_t() }}°
+        </p>
+        <p class="text-blue-400 flex items-center mt-1">
+          <i class="pi pi-arrow-down mr-1" style="font-size: 0.6rem"></i>{{ min_t() }}°
+        </p>
+      </div>
+    </div>
+
+    <div class="shrink-0">
+      <img class="w-14 h-14 object-contain" [src]="current()?.condition?.icon" alt="Cloudy" />
+    </div>
+  </div>
+
+  <p class="text-right text-yellow-500 text-xl italic">{{ current()?.condition?.text }}</p>
+</div>

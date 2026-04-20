@@ -1,0 +1,31 @@
+<div class="card flex flex-col items-center gap-4 min-h-[95px]">
+  <div class="flex items-center justify-between w-[100%] max-w-80">
+    <span>Текущее местоположение</span>
+    <p-toggleswitch [ngModel]="geo.useGeo()" (ngModelChange)="geo.useGeo.set($event)" />
+  </div>
+
+  @if (geo.useGeo()) {
+    @if (locality.currentGeo(); as loc) {
+      <div class="flex items-center justify-between w-[100%] max-w-80">
+        <div class="field-checkbox">
+          <p-radiobutton
+            name="city"
+            [value]="loc.place_id"
+            [inputId]="loc.name"
+            [ngModel]="locality.currentCity()?.place_id"
+            (ngModelChange)="setSelectedCity(loc)"
+            variant="outlined"
+          />
+          <label [for]="loc.name" class="ml-2">{{ loc.name }}</label>
+        </div>
+        <i class="pi pi-map-marker p-2"></i>
+      </div>
+    } @else if (geo.status() === 'loading') {
+      <div class="flex flex-1 flex-col justify-center w-[80%]">
+        <p-progressbar mode="indeterminate" [style]="{ height: '3px' }" />
+      </div>
+    } @else if (geo.status() === 'error') {
+      <p>Не удалось определить локацию</p>
+    }
+  }
+</div>

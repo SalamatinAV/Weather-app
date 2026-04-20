@@ -1,0 +1,12 @@
+<div class="content">
+  <app-header />
+  @if (weather.weatherData()) {
+    <main class="main">
+      <app-current-weather />
+      <app-hourly-weather />
+      <app-weather-by-day />
+      <app-info-weather />
+      <app-astro-weather />
+    </main>
+  }
+</div>

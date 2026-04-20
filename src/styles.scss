@@ -1,1 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import 'primeicons/primeicons.css';
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+@import url('../src/app/shared/style/shared.style.scss');
+@import url('../src/app/shared/style/scrollbar.scss');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: white;
+  overflow: hidden;
+}
+
+app-root {
+  background: url('/img/img.jpg') center / cover no-repeat fixed;
+  display: flex;
+  height: 100dvh;
+  justify-content: center;
+}

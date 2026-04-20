@@ -1,0 +1,15 @@
+<div class="card">
+  <p class="text-center mb-4 uppercase text-slate-400 text-xs">Прогноз на 3 дня</p>
+
+  <div class="flex gap-3 justify-around overflow-x-auto p-2">
+    @for (item of days(); track $index) {
+      <div class="info">
+        <span>{{ utils.date(item.date) | date: 'dd.MM' }}</span>
+        <span><img class="w-10" [src]="item.day.condition.icon" alt="" /> </span>
+        <span class="text-orange-600"> {{ item.day.maxtemp_c }}°</span>
+        <span class="text-blue-400"> {{ item.day.mintemp_c }}°</span>
+        <span class="text-blue-700">{{ utils.precipChance(item.day) }}%</span>
+      </div>
+    }
+  </div>
+</div>

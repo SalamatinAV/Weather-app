@@ -1,0 +1,12 @@
+<div class="content">
+  <p-toast position="bottom-center" [breakpoints]="{ '920px': { width: '90%' } }" />
+
+  <div class="w-[100%] max-w-[35rem] m-auto">
+    <i class="pi pi-arrow-left cursor-pointer icon" (click)="routerLinkWeather()"></i>
+  </div>
+
+  <div class="main">
+    <app-current-location />
+    <app-add-location />
+  </div>
+</div>
